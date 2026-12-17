@@ -46,8 +46,8 @@ main {
   background: var(--card);
   padding: 1rem 2rem 1.5rem;
 }
-section { padding: 1.25rem 0; border-top: 1px solid var(--line); }
-section:first-child { border-top: 0; }
+section { padding: 1.25rem 0; }
+section:not([hidden]) ~ section:not([hidden]) { border-top: 1px solid var(--line); }
 h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
 p { margin: 0; max-width: 60ch; }
 ul { margin: 0; padding-left: 1.2rem; }
