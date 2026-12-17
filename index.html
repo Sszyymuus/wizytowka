@@ -59,5 +59,22 @@
   <footer>
     <p>Projekt zaliczeniowy: TP_Projektowanie stron internetowych, <time datetime="2026-12-18">18.12.2026</time></p>
   </footer>
+  <script>
+    (function () {
+      var secs = [].slice.call(document.querySelectorAll('main > section'));
+      var links = [].slice.call(document.querySelectorAll('nav a'));
+      function show() {
+        var id = location.hash.slice(1);
+        if (!secs.some(function (s) { return s.id === id; })) id = secs[0].id;
+        secs.forEach(function (s) { s.hidden = s.id !== id; });
+        links.forEach(function (a) {
+          if (a.hash === '#' + id) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('hashchange', show);
+      show();
+    })();
+  </script>
 </body>
 </html>

@@ -68,3 +68,7 @@ a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 @media (max-width: 30rem) {
   .site-header, main, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
 }
+
+/* zakładki: widoczna tylko aktywna sekcja (bez JS wszystkie sekcje są widoczne) */
+section[hidden] { display: none; }
+nav a[aria-current="page"] { color: #f0a042; font-weight: 700; text-decoration-color: #f0a042; }
